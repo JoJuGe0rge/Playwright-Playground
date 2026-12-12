@@ -8,6 +8,14 @@ trigger:
 pr:
   - main
 
+schedules:
+  - cron: '10 12 * * *'
+    displayName: Nightly run
+    branches:
+      include:
+        - main
+    always: true
+
 pool:
   vmImage: ubuntu-latest
 
