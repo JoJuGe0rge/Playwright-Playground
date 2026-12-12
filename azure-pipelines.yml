@@ -1,15 +1,11 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
-
 trigger:
   - main
+
 pr:
   - main
 
 schedules:
-  - cron: '10 12 * * *'
+  - cron: '30 20 * * *'    # use your own nightly time (UTC)
     displayName: Nightly run
     branches:
       include:
@@ -20,9 +16,9 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
-  - task: UseNode@1
+  - task: NodeTool@0
     inputs:
-      version: '22.x'
+      versionSpec: '22.x'
     displayName: Install Node.js
 
   - script: npm ci
@@ -31,15 +27,25 @@ steps:
   - script: npx playwright install --with-deps chromium
     displayName: Install browser
 
-  - script: npx playwright test --project=api --project=chromium
+  - script: npx playwright test --project=chromium --project=api
     displayName: Run tests
     env:
       CI: 'true'
+      PW_TEST_HTML_REPORT_OPEN: never
       BASE_URL: https://www.saucedemo.com
       API_BASE_URL: https://jsonplaceholder.typicode.com
       STANDARD_USER: standard_user
       STANDARD_PASSWORD: $(STANDARD_PASSWORD)
       API_TOKEN: $(API_TOKEN)
+
+  # NEW: send results to the Tests tab
+  - task: PublishTestResults@2
+    condition: always()
+    displayName: Publish test results
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: results/junit.xml
+      testRunTitle: Playwright UI and API tests
 
   - task: PublishPipelineArtifact@1
     condition: always()
