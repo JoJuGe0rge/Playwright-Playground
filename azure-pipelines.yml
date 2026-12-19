@@ -5,7 +5,7 @@ pr:
   - main
 
 schedules:
-  - cron: '47 12 * * *'    # use your own nightly time (UTC)
+  - cron: '55 12 * * *'    # use your own nightly time (UTC)
     displayName: Nightly run
     branches:
       include:
