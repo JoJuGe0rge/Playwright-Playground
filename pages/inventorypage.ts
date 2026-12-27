@@ -29,6 +29,11 @@ class InventoryPage {
     return parseFloat(priceText.replace('$', ''));
   }
 
+  async dragtoCart(productName: string) {
+    const tile = this.page.locator('[data-test="inventory-item"]').filter({ hasText: productName });
+    const cartIcon = this.page.locator('.shopping_cart_link');
+    await tile.dragTo(cartIcon);
+  }
 
 }
 
