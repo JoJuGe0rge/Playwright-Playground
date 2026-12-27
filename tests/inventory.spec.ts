@@ -8,6 +8,7 @@ test('add product to cart', async ({ authenticatedPage }) => {
   const inventoryPage = new InventoryPage(authenticatedPage);
   await inventoryPage.addToCart(products.backpack);
   expect(await inventoryPage.getCartCount()).toBe('1');
+  await inventoryPage.dragtoCart(products.backpack);
 });
 
 test('sort products by name', async ({ authenticatedPage }) => {
